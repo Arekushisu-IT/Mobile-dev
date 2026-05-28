@@ -11,10 +11,11 @@ const allowedOrigins = (process.env.CORS_ORIGINS || '')
   .split(',')
   .map((value) => value.trim())
   .filter(Boolean);
+const allowAllOrigins = allowedOrigins.includes('*');
 
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
+    if (!origin || allowAllOrigins || allowedOrigins.length === 0 || allowedOrigins.includes(origin)) {
       callback(null, true);
       return;
     }
